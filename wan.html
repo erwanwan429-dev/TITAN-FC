@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titan FC</title>
+
+    <style>
+        /* ===== GLOBAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #0a0e27;
+            color: white;
+            text-align: justify;
+        }
+
+        /* ===== NAVBAR ===== */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: #0d1238;
+            border-bottom: 2px solid gold;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            color: gold;
+        }
+
+        .tagline {
+            font-size: 12px;
+            color: #e0d27f;
+            margin-top: -3px;
+        }
+
+        nav a {
+            margin-left: 23px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: gold;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            height: 90vh;
+            background: url("photo_6205977986536770371_y.jpg") center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            text-shadow: 0 3px 6px black;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            color: gold;
+        }
+
+        .hero p {
+            font-size: 20px;
+        }
+
+        .hero button {
+            margin: 20px auto;
+            padding: 12px 28px;
+            background: gold;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .hero button:hover {
+            background: white;
+            color: #0d1238;
+        }
+
+/* ===== ABOUT US ===== */
+        .about {
+            padding: 70px 60px;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url("doa.jpg");
+            color: white;
+            text-align: center;
+            border-top: 2px solid gold;
+            border-bottom: 2px solid gold;
+        }
+
+        .about h2 {
+            color: gold;
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-shadow: 0 3px 6px black;
+        }
+
+        .about p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+ /* ===== AUDIO CENTER ===== */
+        .audio-container {
+            text-align: center;       
+            margin: 20px auto;
+        }
+
+        .audio-container audio {
+            border: 2px solid gold;   
+            border-radius: 8px;
+            background: rgba(13, 18, 56, 0.8); 
+            padding: 5px;
+        }
+
+ /* ===== VIDEO SECTION ===== */
+        .video-section {
+            padding: 50px 60px;
+            background: #0f153f;
+            text-align: center;
+            border-top: 2px solid gold;
+            border-bottom: 2px solid gold;
+        }
+
+        .video-section h2 {
+            color: gold;
+            margin-bottom: 20px;
+            font-size: 28px;
+            text-shadow: 0 2px 4px black;
+        }
+
+        .video-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .video-container video {
+            width: 90%;
+	    max-width: 1000px;
+            border: 2px solid gold;
+            border-radius: 10px;
+            background: rgba(13, 18, 56, 0.8);
+       }
+
+
+/* ===== ACHIEVEMENTS ===== */
+.achievements-section {
+    padding: 60px 20px;
+    background: #0d1238;
+    border-top: 2px solid gold;
+    border-bottom: 2px solid gold;
+    text-align: center;
+}
+
+.achievements-section h2 {
+    color: gold;
+    font-size: 32px;
+    margin-bottom: 40px;
+    text-shadow: 0 3px 6px black;
+}
+
+.achievements-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.achievement-card {
+    background: rgba(13, 18, 56, 0.8);
+    border: 2px solid gold;
+    border-radius: 12px;
+    padding: 25px;
+    width: 500px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    transition: transform 0.3s;
+}
+
+.achievement-card:hover {
+    transform: scale(1.05);
+}
+
+.achievement-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 2px solid gold;
+}
+
+.achievement-card h3 {
+    color: gold;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.achievement-card p {
+    font-size: 16px;
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .achievement-card {
+        width: 80%;
+    }
+}
+
+        /* ===== PLAYERS ===== */
+        .players {
+            padding: 70px 60px;
+        }
+
+        .players h2 {
+            text-align: center;
+            color: gold;
+            margin-bottom: 20px;
+        }
+
+        .player-grid {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .player-card {
+            background: #0d1238;
+            border: 2px solid gold;
+            border-radius: 10px;
+            padding: 15px;
+            width: 200px;
+            text-align: center;
+        }
+
+        .player-card img {
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        .player-card h3 {
+            margin-top: 10px;
+            font-size: 20px;
+            color: gold;
+        }
+
+        /* ===== PLAYER PROFILE ===== */
+	.profile-section {
+    	   padding: 100px 60px;
+
+   	   background-image:
+             linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url("photo_6210520674661501821_y.jpg");
+
+   	 background-size: cover;
+   	   background-position: center;
+           background-repeat: no-repeat;
+
+           border-top: 2px solid gold;
+        border-bottom: 2px solid gold;
+	}
+
+	.profile-section h2 {
+    	   text-align: center;
+    	   color: gold;
+   	   margin-bottom: 40px;
+   	   font-size: 32px;
+   	   text-shadow: 0 3px 6px black;
+	}
+
+	/* ===== PROFILE BOX (TRANSPARENT) ===== */
+	.profile-box {
+    	   display: flex;
+    	   gap: 30px;
+
+    	   background: rgba(13, 18, 56, 0.75);
+   	   backdrop-filter: blur(4px);        
+
+    	   border: 2px solid gold;
+    	   border-radius: 12px;
+
+    	   padding: 30px;
+    	   width: 80%;
+   	   margin: auto;
+	}
+
+	.profile-box img {
+   	   width: 260px;
+    	   border-radius: 10px;
+           border: 2px solid gold;
+	}
+
+	.profile-info h3 {
+   	   color: gold;
+           margin-bottom: 12px;
+           font-size: 24px;
+	}
+
+	.profile-info p {
+    	   margin-bottom: 10px;
+    	   font-size: 16px;
+	}
+
+	/* ===== STATS BOX ===== */
+	.stats {
+   	   margin-top: 15px;
+    	   background: rgba(0,0,0,0.5); 
+   	   padding: 14px;
+   	   border-radius: 8px;
+   	   border: 1px solid gold;
+	}
+
+
+      /* ===== MATCHES Q&A ===== */
+.matches {
+    padding: 70px 60px;
+    background:linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url("hujan.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+    border-top: 2px solid gold;
+    border-bottom: 2px solid gold;
+}
+
+.matches h2 {
+    text-align: center;
+    color: gold;
+    font-size: 32px;
+    margin-bottom: 40px;
+    text-shadow: 0 3px 6px black;
+}
+
+.qa-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px; /* Jarak antara Q&A cards */
+    max-width: 800px;
+    margin: auto;
+}
+
+.qa-card {
+    background: rgba(13, 18, 56, 0.85);
+    border: 2px solid gold;
+    border-radius: 12px;
+    padding: 20px;
+    color: white;
+    transition: transform 0.3s ease;
+}
+
+.qa-card:hover {
+    transform: scale(1.02);
+}
+
+.qa-card h3 {
+    color: gold;
+    margin-bottom: 10px;
+}
+
+.qa-card p {
+    font-size: 18px;
+
+        }
+
+        /* ===== CONTACT ===== */
+        .contact {
+            padding: 70px 60px;
+        }
+
+        .contact h2 {
+            text-align: center;
+            color: gold;
+            margin-bottom: 20px;
+        }
+
+        form {
+            max-width: 400px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        input, textarea {
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            padding: 12px;
+            background: gold;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: black;
+            color: gold;
+            margin-top: 30px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- AUDIO BACKGROUND -->
+ <div class="audio-container">
+    <audio controls autoplay loop>
+          <source src="wan.mp3" type="audio/mp3">
+    </audio>
+ </div>	
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="header-left">
+            <div class="logo"> TITAN FC</div>
+            <div class="tagline"> BORN TO CONQUER </div>
+        </div>
+
+        <nav>
+            <a href="#home">Halaman utama</a>
+            <a href="#about">Tentang kami</a>
+            <a href="#players">Pemain</a>
+            <a href="#profile">Profil Ketua Pasukan</a>
+            <a href="#matches">Q&A</a>
+            <a href="#contact">Hubungi</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <h1>TITAN FC</h1>
+        <p> — BORN TO CONQUER THE FIELD — </p>
+        <button onclick="scrollToSection('players')">Lihat Pemain</button>
+    </section>
+
+<!-- ABOUT US / TENTANG KAMI -->
+<section id="about" class="about">
+    <h2>Tentang Kami</h2>
+    <p>
+        Titan FC adalah sebuah kelab bola sepak yang terdiri daripada pelajar-pelajar universiti. Titan FC merupakan nama kelab pasukan jika menyertai pertandingan daripada luar universiti manakala ketika menyertai kejohanan di peringkat Universiti Titan fc akan menggunakan nama Kolej Kediaman Tun Fuad FC. Titan FC ditubuhkan dengan misi untuk menjuarai liga-liga universiti, Titan FC menekankan semangat berpasukan, disiplin, 
+        dan teknik permainan yang mantap. Setiap pemain diberi peluang untuk berkembang dan menunjukkan kemampuan terbaik 
+        mereka di padang.
+    </p>
+</section>
+
+    <!-- PLAYERS -->
+    <section id="players" class="players">
+        <h2>Senarai Pemain</h2>
+
+        <div class="player-grid">
+
+            <div class="player-card">
+                <img src="photo_6205977986536770367_y.jpg">
+                <h3>ARIEF ALFIAN</h3>
+                <p>Penyerang</p>
+            </div>
+
+            <div class="player-card">
+                <img src="photo_6205977986536770356_y (1).jpg">
+                <h3>GREAT MULLER</h3>
+                <p>Tengah</p>
+            </div>
+
+            <div class="player-card">
+                <img src="photo_6205977986536770359_y.jpg">
+                <h3>BRYAN BRENDAN</h3>
+                <p>Pertahanan</p>
+            </div>
+
+            <div class="player-card">
+                <img src="photo_6205977986536770369_y.jpg">
+                <h3>AIDIL AZIM</h3>
+                <p>Penjaga Gol</p>
+            </div>
+
+  	    <div class="player-card">
+                <img src="photo player.jpg">
+                <h3>IZZAT</h3>
+                <p>Penyerang</p>
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- PLAYER PROFILE -->
+    <section id="profile" class="profile-section">
+        <h2>Profil Pelajar (Ketua Pasukan)</h2>
+
+        <div class="profile-box">
+            <img src="photo_6205977986536770334_y.jpg" alt="Profil Ketua Kumpulan">
+
+            <div class="profile-info">
+                <h3>ERWAN SHAH — Penyerang</h3>
+
+                <p><b>Umur:</b> 22 Tahun</p>
+                <p><b>Ketinggian:</b> 1.70m</p>
+                <p><b>Negara:</b> Malaysia</p>
+
+                <div class="stats">
+                    <p><b>Statistik Musim 2025:</b></p>
+                    <p>• Jaringan: 18</p>
+                    <p>• Bantuan Gol (Assist): 7</p>
+                    <p>• Penampilan: 24</p>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+
+<!-- VIDEO SECTION -->
+    <section id="video" class="video-section">
+        <h2>Cuplikan Video Titan FC</h2>
+        <div class="video-container">
+            <video controls autoplay loop muted>
+                <source src="IMG_1032.mov" type="video/mp4">
+                <source src="your-video-file.ogg" type="video/ogg">
+            </video>
+        </div>
+
+<!-- ACHIEVEMENTS / PENCAPAIAN -->
+<section id="achievements" class="achievements-section">
+    <h2>Pencapaian Titan FC</h2>
+    <div class="achievements-grid">
+        <!-- Pencapaian 1 -->
+        <div class="achievement-card">
+            <img src="premier.jpg" alt="Johan Liga Premier UMS">
+            <h3>Johan Liga Premier UMS</h3>
+            <p>Memenangi Liga Premier UMS dengan penuh cemerlang.</p>
+        </div>
+
+        <!-- Pencapaian 2 -->
+        <div class="achievement-card">
+            <img src="facup.jpg" alt="Naib Johan FA Cup UMS">
+            <h3>Naib Johan FA Cup UMS</h3>
+            <p>Mencapai Naib Johan FA Cup UMS pada musim terbaru.</p>
+        </div>
+    </div>
+</section>
+
+   <!-- MATCHES Q&A -->
+<section id="matches" class="matches">
+    <h2>Sesi soal jawab Kelab (Q&A)</h2>
+
+    <div class="qa-container">
+        <div class="qa-card">
+            <h3>Q: Berapa kali kah TITAN FC menjuarai Liga Premier UMS?</h3>
+            <p>A: Sebanyak 5 kali berturut-turut daripada tahun 2022 hingga 2026</p>
+        </div>
+
+        <div class="qa-card">
+            <h3>Q: Bilakah Titan FC bertemu dengan KKTPAR?</h3>
+            <p>A: 12 Jan 2026, Di Stadium Kompleks UMS , 7:00 PM</p>
+        </div>
+
+        <div class="qa-card">
+            <h3>Q: Bagaimanakah kaedah untuk menyertai kelab pasukan TITAN FC ?</h3>
+            <p>A: Pada setiap tahun, TITAN FC akan membuat pemilihan bagi pemain baharu dan bakat-bakat baharu, setiap pengumuman dan maklumat berkaitan pemilihan akan di beritahu di sosial media kami iaitu KELAB BOLA SEPAK  TITAN FC    </p>
+        </div>
+    </div>
+</section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+        <h2>Hubungi Kelab</h2>
+
+        <form>
+            <input type="text" placeholder="Nama" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Mesej anda..." required></textarea>
+            <button type="submit">Hantar</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 Titan FC. Semua hakcipta terpelihara.</p>
+    </footer>
+
+    <script>
+   	function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+        }
+    </script>
+
+</body>
+</html>
